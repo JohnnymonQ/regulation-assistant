@@ -15,6 +15,8 @@ class Settings(BaseSettings):
     postgres_db: str
     postgres_host: str = "localhost"
     postgres_port: int = 5433
+    ollama_url: str = "http://localhost:11434"
+    embedding_model: str = "bge-m3"
 
     @property
     def database_url(self) -> URL:
