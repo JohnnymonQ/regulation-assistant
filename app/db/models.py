@@ -47,7 +47,7 @@ class Chunk(Base):
     regulation_id: Mapped[int] = mapped_column(
         ForeignKey("regulations.id", ondelete="CASCADE"), index=True
     )
-    article: Mapped[str | None] = mapped_column(Text)
+    section: Mapped[str | None] = mapped_column(Text)
     text: Mapped[str] = mapped_column(Text)
     page: Mapped[int]
     valid_from: Mapped[date | None]
