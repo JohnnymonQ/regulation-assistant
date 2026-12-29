@@ -35,7 +35,7 @@ def test_migration_enables_vector_extension(session: Session) -> None:
     assert session.scalar(query) == 1
 
 
-def test_chunk_without_article_dates_or_embedding_is_stored(session: Session) -> None:
+def test_chunk_without_section_dates_or_embedding_is_stored(session: Session) -> None:
     regulation = make_regulation()
     regulation.chunks.append(Chunk(text="Preámbulo", page=1))
 
@@ -44,7 +44,7 @@ def test_chunk_without_article_dates_or_embedding_is_stored(session: Session) ->
 
     chunk = session.scalars(select(Chunk)).one()
     assert chunk.regulation.number == "29733"
-    assert chunk.article is None
+    assert chunk.section is None
     assert chunk.valid_from is None
     assert chunk.valid_to is None
     assert chunk.embedding is None
@@ -53,10 +53,10 @@ def test_chunk_without_article_dates_or_embedding_is_stored(session: Session) ->
 def test_chunks_can_be_ordered_by_cosine_distance(session: Session) -> None:
     regulation = make_regulation()
     regulation.chunks.append(
-        Chunk(article="1", text="far", page=1, embedding=make_vector(1))
+        Chunk(section="164.502", text="far", page=1, embedding=make_vector(1))
     )
     regulation.chunks.append(
-        Chunk(article="2", text="near", page=1, embedding=make_vector(0))
+        Chunk(section="164.524", text="near", page=1, embedding=make_vector(0))
     )
     session.add(regulation)
     session.commit()
